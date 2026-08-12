@@ -1,0 +1,1166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080808;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes pageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+body {
+    animation: pageIn .7s ease;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    background: #000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.intro video {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.intro-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.92),
+            rgba(0,0,0,.35),
+            rgba(0,0,0,.92)
+        );
+}
+
+.intro-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    animation: introText 1.5s ease;
+}
+
+.intro-logo {
+
+    font-size: 80px;
+
+    margin-bottom: 15px;
+}
+
+.intro-content h1 {
+
+    font-size:
+        clamp(45px, 8vw, 100px);
+
+    letter-spacing: 8px;
+
+    margin-bottom: 15px;
+}
+
+.intro-content p {
+
+    color: #e50914;
+
+    letter-spacing: 4px;
+
+    font-weight: bold;
+
+    margin-bottom: 40px;
+}
+
+#enterButton {
+
+    padding: 17px 45px;
+
+    background: #e50914;
+
+    border: none;
+
+    border-radius: 5px;
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+#enterButton:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 40px
+        rgba(229,9,20,.6);
+}
+
+.intro-hide {
+
+    animation: introOut 1s forwards;
+}
+
+@keyframes introText {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes introOut {
+
+    to {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    height: 78px;
+
+    padding: 0 6%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background:
+        rgba(8,8,8,.92);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom:
+        1px solid #202020;
+}
+
+.logo {
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+.nav-links a {
+
+    color: #888;
+
+    font-size: 14px;
+
+    transition: .3s;
+}
+
+.nav-links a:hover {
+
+    color: #fff;
+}
+
+
+/* =========================
+   GENERAL
+========================= */
+
+.section-label {
+
+    color: #e50914;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 16px 25px;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    transition: .3s;
+}
+
+.btn.primary {
+
+    background: #e50914;
+}
+
+.btn.secondary {
+
+    background: #1a1a1a;
+
+    border: 1px solid #333;
+}
+
+.btn:hover {
+
+    transform: translateY(-5px);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+
+    min-height: 700px;
+
+    padding: 80px 7%;
+
+    display: flex;
+
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(229,9,20,.17),
+            transparent 35%
+        );
+}
+
+.hero-content {
+
+    width: 60%;
+}
+
+.hero h1 {
+
+    font-size:
+        clamp(50px, 7vw, 90px);
+
+    line-height: .95;
+
+    margin: 25px 0;
+}
+
+.hero h1 span {
+
+    display: block;
+
+    color: #e50914;
+}
+
+.hero-content > p {
+
+    max-width: 650px;
+
+    color: #888;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 14px;
+
+    margin-top: 35px;
+}
+
+.hero-visual {
+
+    width: 40%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+}
+
+.hero-car {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 190px;
+
+    filter:
+        drop-shadow(
+            0 30px 40px
+            rgba(229,9,20,.3)
+        );
+
+    animation:
+        floating 3s ease-in-out infinite;
+}
+
+.car-glow {
+
+    position: absolute;
+
+    width: 300px;
+
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(229,9,20,.13);
+
+    filter: blur(70px);
+}
+
+@keyframes floating {
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+
+    padding: 110px 20%;
+
+    text-align: center;
+
+    background: #111;
+}
+
+.about h2 {
+
+    font-size:
+        clamp(38px, 5vw, 65px);
+
+    line-height: 1.05;
+
+    margin: 20px 0;
+}
+
+.about h2 span {
+
+    color: #e50914;
+}
+
+.about p {
+
+    color: #888;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   CATEGORY
+========================= */
+
+.categories {
+
+    padding: 90px 7%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.category-card {
+
+    padding: 40px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #181818,
+            #101010
+        );
+
+    border: 1px solid #282828;
+
+    border-radius: 10px;
+
+    transition: .4s;
+}
+
+.category-card:hover {
+
+    transform: translateY(-12px);
+
+    border-color: #e50914;
+
+    box-shadow:
+        0 25px 70px
+        rgba(229,9,20,.12);
+}
+
+.category-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 25px;
+}
+
+.category-card h3 {
+
+    font-size: 23px;
+
+    margin-bottom: 12px;
+}
+
+.category-card p {
+
+    color: #888;
+
+    line-height: 1.7;
+}
+
+.category-card span {
+
+    display: inline-block;
+
+    color: #e50914;
+
+    font-weight: bold;
+
+    margin-top: 25px;
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.cta {
+
+    margin: 0 7% 80px;
+
+    padding: 55px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            110deg,
+            #171717,
+            #0d0d0d
+        );
+
+    border: 1px solid #282828;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.cta h2 {
+
+    font-size: 38px;
+
+    margin-top: 12px;
+}
+
+.cta h2 span {
+
+    color: #e50914;
+}
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+
+    text-align: center;
+
+    padding:
+        110px 20px 85px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(229,9,20,.12),
+            transparent 45%
+        );
+}
+
+.page-header h1 {
+
+    font-size:
+        clamp(45px, 7vw, 80px);
+
+    line-height: 1;
+
+    margin: 22px 0;
+}
+
+.page-header h1 span {
+
+    color: #e50914;
+}
+
+.page-header p {
+
+    color: #888;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   CARS
+========================= */
+
+.cars-section {
+
+    padding: 80px 7%;
+}
+
+.dark-section {
+
+    background: #111;
+}
+
+.cars-section h2 {
+
+    font-size:
+        clamp(35px, 5vw, 55px);
+
+    margin: 15px 0 40px;
+}
+
+.cars-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.car-card {
+
+    overflow: hidden;
+
+    border:
+        1px solid #292929;
+
+    border-radius: 12px;
+
+    background: #151515;
+
+    transition: .4s;
+}
+
+.car-card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: #e50914;
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.6);
+}
+
+.car-image {
+
+    height: 320px;
+
+    position: relative;
+
+    background-color: #202020;
+
+    background-size: cover;
+
+    background-position: center;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    padding: 25px;
+
+    transition: .6s;
+}
+
+.car-card:hover .car-image {
+
+    transform: scale(1.04);
+}
+
+.car-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 40%,
+            rgba(0,0,0,.8)
+        );
+}
+
+.car-image span {
+
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 25px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+.car-info {
+
+    padding: 22px;
+}
+
+.car-info h3 {
+
+    font-size: 21px;
+
+    margin-bottom: 8px;
+}
+
+.car-info p {
+
+    color: #777;
+}
+
+
+/* =========================
+   CAR IMAGES
+========================= */
+
+.cobalt {
+    background-image: url("media/cobalt.jpg");
+}
+
+.nexia {
+    background-image: url("media/nexia.jpg");
+}
+
+.gentra {
+    background-image: url("media/gentra.jpg");
+}
+
+.damas {
+    background-image: url("media/damas.jpg");
+}
+
+.spark {
+    background-image: url("media/spark.jpg");
+}
+
+.matiz {
+    background-image: url("media/matiz.jpg");
+}
+
+.labo {
+    background-image: url("media/labo.jpg");
+}
+
+.kamaz {
+    background-image: url("media/kamaz.jpg");
+}
+
+.fura {
+    background-image: url("media/fura.jpg");
+}
+
+.truck {
+    background-image: url("media/truck.jpg");
+}
+
+.crane {
+    background-image: url("media/crane.jpg");
+}
+
+.small-crane {
+    background-image: url("media/small-crane.jpg");
+}
+
+
+/* =========================
+   SERVICES
+========================= */
+
+.services-grid {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding:
+        70px 25px 100px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 22px;
+}
+
+.service-card {
+
+    position: relative;
+
+    padding: 38px;
+
+    min-height: 290px;
+
+    overflow: hidden;
+
+    border:
+        1px solid #292929;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #181818,
+            #0e0e0e
+        );
+
+    transition: .4s;
+}
+
+.service-card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: #e50914;
+
+    box-shadow:
+        0 25px 60px
+        rgba(229,9,20,.12);
+}
+
+.service-number {
+
+    position: absolute;
+
+    right: 25px;
+
+    top: 15px;
+
+    font-size: 60px;
+
+    font-weight: 900;
+
+    color: #252525;
+}
+
+.service-icon {
+
+    font-size: 50px;
+
+    margin-bottom: 20px;
+}
+
+.service-card h2 {
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+}
+
+.service-card p {
+
+    color: #888;
+
+    line-height: 1.7;
+}
+
+.service-card span {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: #e50914;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-page {
+
+    min-height: 700px;
+
+    padding:
+        110px 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(229,9,20,.1),
+            transparent 45%
+        );
+}
+
+.contact-page h1 {
+
+    font-size:
+        clamp(50px, 7vw, 80px);
+
+    line-height: 1;
+
+    margin: 20px 0;
+}
+
+.contact-page h1 span {
+
+    color: #e50914;
+}
+
+.contact-page > p {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #888;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+.phone-list {
+
+    max-width: 650px;
+
+    margin: 55px auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.phone-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    text-align: left;
+
+    padding: 27px;
+
+    border:
+        1px solid #292929;
+
+    border-radius: 10px;
+
+    background: #151515;
+
+    transition: .3s;
+}
+
+.phone-card:hover {
+
+    transform: translateX(10px);
+
+    border-color: #e50914;
+}
+
+.phone-icon {
+
+    font-size: 35px;
+}
+
+.phone-card small {
+
+    display: block;
+
+    color: #777;
+
+    margin-bottom: 7px;
+}
+
+.phone-card strong {
+
+    font-size: 22px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    padding: 45px;
+
+    text-align: center;
+
+    background: #050505;
+
+    border-top:
+        1px solid #222;
+}
+
+.footer-logo {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+footer p {
+
+    color: #666;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 850px) {
+
+    .navbar {
+
+        height: auto;
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        gap: 18px;
+    }
+
+    .nav-links {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+    }
+
+    .hero {
+
+        flex-direction: column;
+
+        padding: 70px 25px;
+    }
+
+    .hero-content {
+
+        width: 100%;
+    }
+
+    .hero-visual {
+
+        width: 100%;
+
+        margin-top: 60px;
+    }
+
+    .hero-car {
+
+        font-size: 130px;
+    }
+
+    .categories {
+
+        grid-template-columns: 1fr;
+
+        padding: 60px 25px;
+    }
+
+    .about {
+
+        padding: 80px 25px;
+    }
+
+    .cta {
+
+        margin: 0 25px 60px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 30px;
+
+        padding: 35px;
+    }
+
+    .cars-section {
+
+        padding: 60px 25px;
+    }
+
+    .cars-grid,
+    .services-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .car-image {
+
+        height: 250px;
+    }
+
+}.exit-btn {
+    padding: 10px 18px;
+    background: transparent;
+    color: #e50914;
+    border: 1px solid #e50914;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.exit-btn:hover {
+    background: #e50914;
+    color: white;
+}
